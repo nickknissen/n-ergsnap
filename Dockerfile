@@ -17,7 +17,8 @@ EXPOSE 80
 # Web image for sync deployments: proxies /api/sync/ to the `sync` service.
 FROM web-base AS web-sync
 COPY server/nginx-sync.conf /etc/nginx/n-ergsnap-sync/sync.conf
-# Rate-limit zones and the client address behind a proxy: http context, so conf.d.
-COPY server/nginx-sync-limits.conf /etc/nginx/conf.d/n-ergsnap-sync-limits.conf
+# Rate-limit zones and the client address behind a proxy: http context, so conf.d. nginx reads
+# conf.d in name order, and its log_format must come before default.conf's server uses it.
+COPY server/nginx-sync-limits.conf /etc/nginx/conf.d/00-n-ergsnap-sync-limits.conf
 
 FROM web-base AS web
